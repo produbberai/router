@@ -1,0 +1,14 @@
+directories:
+  output: ../dist-desktop
+  buildResources: build
+appId: com.khsmuse.airouter.pro
+productName: KHS MUSE AI ROUTER PRO
+files:
+  - filter:
+      - electron/**/*
+      - ../frontend/dist/**/*
+win:
+  target:
+    - nsis
+    - portable
+electronVersion: 33.4.11
