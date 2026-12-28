@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-set -e
+set -Eeuo pipefail
 
-echo "Starting AI Video Translator..."
+# Render runs this script from the service Root Directory.
+# The FastAPI application lives at backend/app/main.py.
+echo "Starting KHS MUSE AI ROUTER PRO..."
 
-# Install dependencies if needed
-python -m pip install -r requirements.txt
-
-# Start application
-exec uvicorn app.main:app \
-    --host 0.0.0.0 \
-    --port "${PORT:-10000}"
+exec python -m uvicorn backend.app.main:app \
+  --host 0.0.0.0 \
+  --port "${PORT:-10000}" \
+  --proxy-headers

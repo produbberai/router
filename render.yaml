@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: khs-muse-ai-router-pro
+    runtime: python
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: bash scripts/start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: DEFAULT_ADMIN_PASSWORD
+        sync: false
